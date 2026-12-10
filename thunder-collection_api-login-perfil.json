@@ -1,0 +1,98 @@
+{
+  "clientName": "Thunder Client",
+  "collectionName": "API Login Perfil - SENAI",
+  "dateExported": "2026-12-10",
+  "version": "1.2",
+  "requests": [
+    {
+      "name": "01 - Login Admin (200)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"login\": \"admin\",\n  \"senha\": \"Admin@2026\"\n}"
+      }
+    },
+    {
+      "name": "02 - Login Senha Errada (401)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"login\": \"admin\",\n  \"senha\": \"senhaerrada\"\n}"
+      }
+    },
+    {
+      "name": "03 - Login Sem Senha (400)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"login\": \"admin\"\n}"
+      }
+    },
+    {
+      "name": "04 - Painel Admin (200)",
+      "url": "{{baseUrl}}/api/painel",
+      "method": "GET",
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      }
+    },
+    {
+      "name": "05 - Painel Sem Token (401)",
+      "url": "{{baseUrl}}/api/painel",
+      "method": "GET"
+    },
+    {
+      "name": "06 - Cadastrar User com Admin (201)",
+      "url": "{{baseUrl}}/api/admin/usuarios",
+      "method": "POST",
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      },
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"login\": \"joao.silva\",\n  \"senha\": \"123456\",\n  \"perfil\": \"user\"\n}"
+      }
+    },
+    {
+      "name": "07 - Listar Usuarios Admin (200)",
+      "url": "{{baseUrl}}/api/admin/usuarios",
+      "method": "GET",
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenAdmin}}"
+      }
+    },
+    {
+      "name": "08 - Login User (200)",
+      "url": "{{baseUrl}}/api/auth/login",
+      "method": "POST",
+      "body": {
+        "type": "json",
+        "raw": "{\n  \"login\": \"joao.silva\",\n  \"senha\": \"123456\"\n}"
+      }
+    },
+    {
+      "name": "09 - Painel User (200)",
+      "url": "{{baseUrl}}/api/painel",
+      "method": "GET",
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenUser}}"
+      }
+    },
+    {
+      "name": "10 - Listar Usuarios com User (403)",
+      "url": "{{baseUrl}}/api/admin/usuarios",
+      "method": "GET",
+      "auth": {
+        "type": "bearer",
+        "bearer": "{{tokenUser}}"
+      }
+    }
+  ]
+}

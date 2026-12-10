@@ -1,0 +1,13 @@
+CREATE DATABASE IF NOT EXISTS portal_db
+  CHARACTER SET utf8mb4
+  COLLATE utf8mb4_unicode_ci;
+
+USE portal_db;
+
+CREATE TABLE IF NOT EXISTS usuarios (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  login VARCHAR(30) NOT NULL UNIQUE,
+  senha VARCHAR(255) NOT NULL,
+  perfil ENUM('admin', 'user') NOT NULL DEFAULT 'user',
+  criado_em DATETIME DEFAULT CURRENT_TIMESTAMP
+);
